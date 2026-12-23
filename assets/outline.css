@@ -1,0 +1,24 @@
+.graf-outline-pane { flex: 0 0 260px; width: 260px; background: #fff; }
+.graf-outline-header { flex: none; display: flex; align-items: center; box-sizing: border-box; height: 32px; padding: 0 40px 0 12px; border-bottom: 1px solid var(--ab-border, #d5dad7); font-weight: 600; color: #555; }
+.graf-outline-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px; font-size: 12px; }
+.graf-outline-body[hidden] { display: none; }
+.graf-viewer .ab-bar.graf-text-toggle.graf-outline-opener { left: auto; right: 0; }
+.graf-canvas-panel:not(.graf-outline-open) .ab-v-menu { padding-right: 40px; }
+.graf-outline-section + .graf-outline-section { margin-top: 12px; padding-top: 8px; border-top: 1px solid #e0e0e0; }
+.graf-outline-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; font-weight: 600; color: #555; }
+.graf-outline-title > span { flex: 1; min-width: 0; }
+.graf-outline-section-toggle { flex: none; width: 18px; height: 18px; margin-right: 4px; padding: 0; border: 0; background: transparent; color: #333; font: inherit; line-height: 1; cursor: pointer; }
+.graf-outline-section-toggle:hover { background: #e8ebe9; }
+.graf-outline-title .ab-bar { --ab-height: 24px; --ab-pad: 0; --ab-icon: 16px; height: 24px; padding: 0; background: transparent; border: 0; }
+.graf-outline-title .ab-item { width: 24px; justify-content: center; }
+.graf-outline-children { margin-left: 14px; }
+.graf-outline-row { display: flex; align-items: center; gap: 2px; }
+.graf-outline-label { flex: 1; min-width: 0; padding: 2px 4px; border: 0; background: transparent; color: #242424; font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.graf-outline-label:hover { background: #e8ebe9; }
+.graf-outline-toggle { flex: none; width: 18px; height: 18px; padding: 0; border: 0; background: transparent; color: #333; font: inherit; line-height: 1; cursor: pointer; }
+.graf-outline-toggle:hover:not(:disabled) { background: #e8ebe9; }
+.graf-stack { flex: 0 0 320px; width: 320px; }
+.graf-stack > .graf-panel { flex: 1 1 auto; width: auto; height: auto; }
+.graf-viewer .ab-bar.graf-text-toggle.graf-stack-toggle { width: auto; padding: 3px 4px; }
+.graf-stack .graf-outline-header, .graf-stack .ab-v-menu { padding-right: 80px; }
+.graf-stack-bar .graf-canvas-panel:not(.graf-outline-open) .ab-v-menu { padding-right: 80px; }

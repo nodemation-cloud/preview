@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>n8n previewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { font: 13px/1.4 "Segoe UI", sans-serif; color: #242424; background: #f3f5f4; }
+    main { display: flex; flex-direction: column; width: 100%; height: 100%; box-sizing: border-box; }
+    #workflow-form { display: flex; flex-direction: column; gap: 8px; height: 220px; padding: 12px; box-sizing: border-box; }
+    #workflow { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; resize: vertical; font: 12px/1.4 Consolas, monospace; }
+    #preview { flex: 1; min-height: 0; width: 100%; box-sizing: border-box; overflow: hidden; background: #fff; border: 1px solid #dfe3e1; }
+    #preview svg { display: block; width: 100%; height: 100%; }
+    #error { margin: 0 12px 8px; color: #b42318; white-space: pre-wrap; }
+    #error[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <form id="workflow-form">
+      <label for="workflow">Input</label>
+      <textarea id="workflow" spellcheck="false" aria-label="Workflow JSON"></textarea>
+      <button type="submit">Render workflow</button>
+    </form>
+    <p id="error" role="alert" hidden></p>
+    <div id="preview" aria-label="Rendered n8n workflow"></div>
+  </main>
+  <script type="module">
+    import { Graf, applyLayout } from './assets/n8n.app.js';
+    import { parseText } from './assets/n8n.app.js';
+    import { renderN8n } from './assets/n8n.app.js';
+
+    const form = document.getElementById('workflow-form');
+    const workflow = document.getElementById('workflow');
+    const error = document.getElementById('error');
+    const preview = document.getElementById('preview');
+
+    function render() {
+      error.hidden = true;
+      try {
+        const result = parseText(workflow.value, 'n8n');
+        if (result.errors.length) throw new SyntaxError(result.errors.join('\n'));
+        const graf = new Graf(result.spec);
+        applyLayout(graf);
+        preview.innerHTML = renderN8n(graf, { background: '#fff' });
+      } catch (reason) {
+        preview.replaceChildren();
+        error.textContent = reason.message;
+        error.hidden = false;
+      }
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      render();
+    });
+
+    async function loadSample() {
+      try {
+        const response = await fetch('./samples/ResumeScreener.json');
+        if (!response.ok) throw new Error('Could not load ResumeScreener.json');
+        workflow.value = await response.text();
+        render();
+      } catch (reason) {
+        error.textContent = reason.message;
+        error.hidden = false;
+      }
+    }
+
+    loadSample();
+  </script>
+</body>
+</html>
